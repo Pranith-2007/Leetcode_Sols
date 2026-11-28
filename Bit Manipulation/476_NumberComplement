@@ -1,0 +1,10 @@
+
+class Solution {
+    public int findComplement(int num) {
+        int n=1;
+        while(n<num){
+            n=(n<<1)|1; setting n to 11111.......
+        }
+        return num^n; //all the bits in num which are 1 switch to 0 and vice versa cuz of XOR
+    }
+}

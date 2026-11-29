@@ -1,0 +1,23 @@
+class Solution {
+    public int binaryGap(int n) {
+        int gap=0;
+        int curr=0;
+        boolean status=false;
+        while(n>0){
+            if((n&1)==1){
+                if(status){
+                    gap=Math.max(gap,curr+1);
+                    curr=0;
+                }
+                else{
+                    status=true;
+                }
+            }
+            else if(status){
+                curr++;
+            }
+        n=n>>1;
+        }
+        return gap;
+    }
+}

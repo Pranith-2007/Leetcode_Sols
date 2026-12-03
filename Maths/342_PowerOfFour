@@ -1,0 +1,20 @@
+//Can be done by bit manipulation or simple loop
+//By simple loop
+class Solution {
+    public boolean isPowerOfFour(int n) {
+        while(n>0){
+            n=n/4;
+        }
+        return n==0?true:false;
+    }
+}
+//By bit manipulation
+class Solution {
+    public boolean isPowerOfFour(int n) {
+        if(n==1) return true;
+        if(n<=3) return false;
+        boolean ans=(n&(n-1))==0&&(n&0x55555555)!=0;
+        //first part is checking if its a power of 2 and second part after && basically checks if the number has only one set bit because all the powers of 4 have ONLY ONE SET BIT and 0x55555555 will generate a series of 01010101010101010101010101010101
+        return ans;
+    }
+}

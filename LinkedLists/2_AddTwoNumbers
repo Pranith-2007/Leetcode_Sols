@@ -1,0 +1,27 @@
+class Solution {
+    public ListNode addTwoNumbers(ListNode l1, ListNode l2) {
+        ListNode res=new ListNode(0);
+        ListNode curr=res;
+        int curry=0;
+        while(l1!=null||l2!=null||curry!=0){
+            int sum=curry;
+            if(l1!=null){
+                sum+=l1.val;
+                l1=l1.next;
+            }
+            if(l2!=null){
+                sum+=l2.val;
+                l2=l2.next;
+            }
+            int digit=sum%10;
+            curry=sum/10;
+
+            curr.next=new ListNode(digit);
+            curr=curr.next;
+        }
+        return res.next;
+    }
+}
+res is used to ignore the first node of the curr so like
+curr: 0 -> 7 -> 0 -> 8
+res is pointing to first node(0) of the curr thats why we use res.next to start from 7 instead of 0

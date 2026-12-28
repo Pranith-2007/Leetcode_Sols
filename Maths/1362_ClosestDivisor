@@ -1,0 +1,17 @@
+class Solution {
+    public int[] closestDivisors(int num) {
+        int [] ans1=find(num+1);
+        int [] ans2=find(num+2);
+        if(Math.abs(ans1[0]-ans1[1])>Math.abs(ans2[0]-ans2[1])) return ans2;
+        return ans1;
+    }
+    int [] find(int num){
+        for(int i=(int)Math.sqrt(num);i>=1;i--){
+            if(num%i==0){
+                int j=num/i;
+                return new int [] {i,j};
+            }
+        }
+        return new int [] {1,num};
+    }
+}

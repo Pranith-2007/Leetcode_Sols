@@ -1,0 +1,40 @@
+/**
+ * Definition for singly-linked list.
+ * public class ListNode {
+ *     int val;
+ *     ListNode next;
+ *     ListNode() {}
+ *     ListNode(int val) { this.val = val; }
+ *     ListNode(int val, ListNode next) { this.val = val; this.next = next; }
+ * }
+ */
+class Solution {
+    public ListNode deleteDuplicates(ListNode head) {
+        //dummy used if our first nodes are itself repeating
+        if(head==null || head.next==null) return head;
+        ListNode dummy=new ListNode(0);
+        dummy.next=head;
+        ListNode preprev=dummy;
+        ListNode prev=preprev.next;
+        ListNode curr=prev.next;
+
+        while(prev!=null && curr!=null){
+            if(prev.val==curr.val){
+                //skip the repeating values
+                while(curr!=null&&prev.val==curr.val){
+                    curr=curr.next;
+                }
+                preprev.next=curr;
+                prev=curr;
+                if(prev!=null)
+                    curr=prev.next;
+            }
+            else{
+                preprev=prev;
+                prev=curr;
+                curr=curr.next;
+            }
+        }
+        return dummy.next;
+    }
+}
